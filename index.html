@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azul Radio — Rock fusión desde San Luis Potosí</title>
+<meta name="description" content="Azul Radio es una banda de rock fusión originaria de San Luis Potosí, México, con influencias de Jazz, Bossa Nova y Bolero.">
+<meta property="og:title" content="Azul Radio">
+<meta property="og:description" content="Banda de rock fusión de San Luis Potosí, México.">
+<meta property="og:image" content="img/banda.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,700;1,700&family=Michroma&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ebebeb;
+    --ink:#111;
+    --azul:#444f7d;
+    --azul-qr:#4a647d;
+    --mark:rgba(140,148,170,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Courier Prime',monospace;font-weight:700;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  .page{max-width:1100px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden}
+
+  /* Foto principal */
+  .hero{padding:0 2.5%}
+  .hero img{display:block;width:100%;height:auto;filter:grayscale(1)}
+
+  /* Marca de agua "AZUL RADIO" */
+  .content{position:relative;padding:2.2rem 2.5% 0}
+  .watermark{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;
+    font-family:'Archivo Black',sans-serif;font-style:italic;color:var(--mark);
+    font-size:clamp(3.2rem,9vw,7rem);line-height:.98;letter-spacing:-.01em;
+    display:grid;grid-template-columns:1fr;align-content:start;right:42%;white-space:nowrap;user-select:none}
+  .watermark span{transform:skewX(-6deg)}
+
+  .grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;align-items:end}
+
+  .logo{font-family:'Michroma',sans-serif;font-size:clamp(1.9rem,4.6vw,3.1rem);letter-spacing:.06em;line-height:1;margin-bottom:1.6rem;white-space:nowrap}
+
+  .bio p{font-size:clamp(1rem,1.9vw,1.4rem);letter-spacing:.03em;margin-bottom:1.7rem;max-width:34ch}
+  .bio em{font-style:italic}
+
+  .side{display:flex;flex-direction:column;align-items:flex-end}
+  .side .member{width:100%;max-width:470px;display:block;mix-blend-mode:multiply}
+  .qr{display:block;width:clamp(130px,17vw,190px);margin:-.5rem 18% 2.2rem 0;background:var(--azul-qr);padding:6px}
+  .qr img{display:block;width:100%;mix-blend-mode:normal}
+
+  /* Pie de contacto */
+  footer{background:var(--azul);color:#fff;font-family:'Montserrat',sans-serif;font-weight:500;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem 2rem;
+    padding:1.6rem 5%;font-size:clamp(.95rem,1.7vw,1.3rem)}
+  footer a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  footer a:hover{border-color:#fff}
+
+  @media (max-width:760px){
+    .watermark{right:0}
+    .grid{grid-template-columns:1fr}
+    .bio p{max-width:none}
+    .side{align-items:center}
+    .qr{margin:1rem auto 2rem}
+    footer{flex-direction:column;align-items:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section class="hero">
+    <img src="img/banda.jpg" alt="Azul Radio con su público después de un concierto" width="1173" height="608">
+  </section>
+
+  <section class="content">
+    <div class="watermark" aria-hidden="true">
+      <span>AZUL</span>
+      <span>RADIO</span>
+      <span>AZUL</span>
+      <span>RADIO</span>
+      <span>AZUL</span>
+      <span>RADIO</span>
+      <span>AZUL</span>
+      <span>RADIO</span>
+      <span>AZUL</span>
+      <span>RADIO</span>
+      <span>AZUL</span>
+      <span>RADIO</span>
+    </div>
+
+    <div class="grid">
+      <div class="bio">
+        <h1 class="logo">AZUL RADIO</h1>
+
+        <p>Azul Radio es una banda de rock fusión originaria de San Luis Potosí, México formada en 2021.</p>
+
+        <p>Sus canciones incorporan influencias de diferentes géneros como el Jazz, Bossa Nova y el Bolero.</p>
+
+        <p>En 2025 y 2026 han compartido escenario junto a bandas nacionales como <em>Diles Que No Me Maten</em> y <em>SGT. Papers</em>, también con grupos internacionales como <em>Melody Fields</em> (SUE).</p>
+
+        <p>Actualmente se encuentran grabando su segundo disco, el cuál será lanzado en Marzo de 2026.</p>
+      </div>
+
+      <div class="side">
+        <img class="member" src="img/integrante.jpg" alt="Integrante de Azul Radio cantando con una bocina en el hombro">
+        <div class="qr"><img src="img/qr.png" alt="Código QR de Azul Radio"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://www.instagram.com/azul.radio/" target="_blank" rel="noopener">IG: azul.radio</a>
+    <a href="mailto:azul.radio.booking@gmail.com">Email: azul.radio.booking@gmail.com</a>
+    <a href="tel:+524444469621">Tel: (444) 446-96-21</a>
+  </footer>
+
+</main>
+</body>
+</html>
