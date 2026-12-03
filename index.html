@@ -31,6 +31,10 @@
   #rio .orilla{stroke:var(--rio);stroke-opacity:.18;stroke-width:102}
   #rio .agua{stroke:var(--rio);stroke-opacity:.55;stroke-width:42}
   #rio .corriente{stroke:var(--azul);stroke-width:12}
+  /* segunda línea, más delgada */
+  #rio .rio2 .orilla{stroke-opacity:.16;stroke-width:40}
+  #rio .rio2 .agua{stroke-opacity:.5;stroke-width:16}
+  #rio .rio2 .corriente{stroke-width:5}
 
   /* ===== Cada sección ocupa una pantalla y el scroll se detiene en cada una ===== */
   html{scroll-snap-type:y mandatory}
@@ -64,8 +68,9 @@
   .cierre .izq{display:flex;flex-direction:column;gap:2.4rem;justify-self:end}
   .cierre .texto{max-width:28ch}
   .enlaces{list-style:none;font-family:'Montserrat',sans-serif;font-weight:500;background:var(--azul);color:#fff;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.7rem;font-size:clamp(.9rem,min(1.4vw,2.2vh),1.15rem)}
-  .enlaces span{display:inline-block;min-width:4.2rem;opacity:.7;font-size:.8em;letter-spacing:.12em;text-transform:uppercase}
-  .enlaces a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  .enlaces li{display:grid;grid-template-columns:6.2rem 1fr;align-items:baseline;gap:.6rem}
+  .enlaces span{opacity:.7;font-size:.8em;letter-spacing:.12em;text-transform:uppercase}
+  .enlaces a{overflow-wrap:anywhere;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
   .enlaces a:hover{border-color:#fff}
 
   footer{position:absolute;left:0;right:0;bottom:3vh;text-align:center;font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azul)}
@@ -80,12 +85,21 @@
     .bajar::after{animation:none}
   }
 
+  /* ===== Celular: el mismo acomodo en cuadrantes, a escala ===== */
   @media (max-width:760px){
-    .cuadrantes,.cierre{display:flex;flex-direction:column;justify-content:center;gap:2.5vh;padding:5vh 0 6vh}
-    .texto,.sup-der.texto,.inf-izq.texto{max-width:none;padding:0;font-size:clamp(.85rem,2.1vh,1.05rem)}
-    .cierre .izq{justify-self:auto;gap:2.5vh}
-    .foto{flex:1 1 0;height:auto}
+    .cuadrantes{gap:3vh 4vw;padding:6vh 0}
+    .texto,.cierre .texto{font-size:clamp(.72rem,3.3vw,.95rem);letter-spacing:0;padding:.3rem;max-width:none;line-height:1.45}
     .portada img{flex:0 1 auto;height:auto}
+    .cierre{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;gap:4vh 4vw;padding:6vh 0 10vh}
+    .cierre .izq{display:contents}
+    .cierre .texto{grid-column:1;grid-row:1;align-self:center}
+    .cierre .foto{grid-column:2;grid-row:1;height:auto}
+    .enlaces{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;padding:1rem;font-size:.78rem}
+    .enlaces li{display:block}
+    .enlaces li.correo{grid-column:1 / -1}
+    .enlaces span{display:block;font-size:.75em;margin-bottom:.1rem}
+    #rio .orilla{stroke-width:54} #rio .agua{stroke-width:22} #rio .corriente{stroke-width:6}
+    #rio .rio2 .orilla{stroke-width:22} #rio .rio2 .agua{stroke-width:9} #rio .rio2 .corriente{stroke-width:3}
   }
 </style>
 </head>
@@ -93,9 +107,16 @@
 <main id="pagina">
 
   <svg id="rio" aria-hidden="true">
-    <path class="orilla" pathLength="1"/>
-    <path class="agua" pathLength="1"/>
-    <path class="corriente" pathLength="1"/>
+    <g class="rio1">
+      <path class="orilla" pathLength="1"/>
+      <path class="agua" pathLength="1"/>
+      <path class="corriente" pathLength="1"/>
+    </g>
+    <g class="rio2">
+      <path class="orilla" pathLength="1"/>
+      <path class="agua" pathLength="1"/>
+      <path class="corriente" pathLength="1"/>
+    </g>
   </svg>
 
   <!-- 1. Portada -->
@@ -127,8 +148,11 @@
     <div class="izq">
       <p class="texto sube">Actualmente se encuentran grabando su segundo disco, el cuál será lanzado en Marzo de 2026.</p>
       <ul class="enlaces sube d1">
-        <li><span>IG</span><a href="https://www.instagram.com/azul.radio/" target="_blank" rel="noopener">@azul.radio</a></li>
-        <li><span>Email</span><a href="mailto:azul.radio.booking@gmail.com">azul.radio.booking@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/azul.radio/" target="_blank" rel="noopener">@azul.radio</a></li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=100092522760245" target="_blank" rel="noopener">Azul Radio</a></li>
+        <li><span>YouTube</span><a href="https://www.youtube.com/@azul_radio" target="_blank" rel="noopener">@azul_radio</a></li>
+        <li><span>Spotify</span><a href="https://open.spotify.com/artist/6myqexNtrOYv6aM3JwH7Vn" target="_blank" rel="noopener">Azul Radio</a></li>
+        <li class="correo"><span>Email</span><a href="mailto:azul.radio.booking@gmail.com">azul.radio.booking@gmail.com</a></li>
         <li><span>Tel</span><a href="tel:+524444469621">(444) 446-96-21</a></li>
       </ul>
     </div>
@@ -150,56 +174,82 @@
   els.forEach(e=>io.observe(e));
 })();
 
-/* Río azul que se dibuja y ondula con el scroll */
+/* Dos ríos azules que se dibujan, ondulan y se entrelazan con el scroll */
 (function(){
   const main = document.getElementById('pagina');
   const svg = document.getElementById('rio');
-  const paths = svg.querySelectorAll('path');
+  const rio1 = svg.querySelectorAll('.rio1 path');
+  const rio2 = svg.querySelectorAll('.rio2 path');
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0, H=0, pendiente=false;
+  const TAU = Math.PI * 2;
+  let W=0, H=0, VH=1;
+  let fase=0, avance=0;            // valores que se muestran
+  let faseObj=0, avanceObj=0;      // valores a los que se dirigen (según el scroll)
 
   function medir(){
-    W = main.clientWidth; H = main.scrollHeight;
+    W = main.clientWidth; H = main.scrollHeight; VH = innerHeight;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.style.height = H + 'px';
   }
 
-  function cauce(fase){
-    const pasos = Math.max(40, Math.round(H/28));
-    const amp = W * (W < 760 ? .32 : .36);
-    let d = '';
-    for(let i=0;i<=pasos;i++){
-      const t = i/pasos, y = t*H;
-      // suma de ondas de distinta frecuencia para que el cauce sea irregular
-      const x = W/2
-        + amp*.62*Math.sin(t*9.0 + fase)
-        + amp*.26*Math.sin(t*23.0 - fase*1.7 + 1.3)
-        + amp*.12*Math.sin(t*51.0 + fase*2.3 + .4);
-      d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  // Curva suave: une los puntos con curvas cuadráticas en lugar de rectas
+  function suave(pts){
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for(let i=1;i<pts.length-1;i++){
+      const mx = (pts[i][0]+pts[i+1][0])/2, my = (pts[i][1]+pts[i+1][1])/2;
+      d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
     }
-    return d;
+    const u = pts[pts.length-1];
+    return d + ` L${u[0].toFixed(1)} ${u[1].toFixed(1)}`;
   }
 
-  function dibujar(){
-    pendiente = false;
-    const sy = window.scrollY;
-    const fase = quieto ? 0 : sy * 0.0035;
-    const d = cauce(fase);
-    const top = main.getBoundingClientRect().top + sy;
-    const avance = Math.min(1, Math.max(0, (sy + innerHeight - top) / H));
-    paths.forEach(p=>{
+  // u = posición vertical medida en pantallas; cada río es la suma de dos ondas
+  function cauce(f, desfase, escala, f2, giro){
+    const amp = W * .34 * escala, pts = [];
+    const pasos = Math.max(60, Math.round(H/18));
+    for(let i=0;i<=pasos;i++){
+      const y = i/pasos*H, u = y/VH;
+      const x = W/2 + amp*(
+          .72*Math.sin(TAU*.6*u + f + desfase)
+        + .28*Math.sin(TAU*f2*u - f*giro + desfase*1.7));
+      pts.push([x,y]);
+    }
+    return suave(pts);
+  }
+
+  function pintar(grupo, d){
+    grupo.forEach(p=>{
       p.setAttribute('d', d);
       p.style.strokeDasharray = '1 1';
       p.style.strokeDashoffset = (1 - avance).toFixed(4);
     });
   }
 
-  function pedir(){ if(!pendiente){ pendiente = true; requestAnimationFrame(dibujar); } }
+  function objetivo(){
+    const sy = window.scrollY;
+    faseObj = quieto ? 0 : sy / VH * 1.6;
+    const top = main.getBoundingClientRect().top + sy;
+    avanceObj = Math.min(1, Math.max(0, (sy + VH - top) / H));
+  }
 
-  medir(); dibujar();
-  addEventListener('scroll', pedir, {passive:true});
-  addEventListener('resize', ()=>{ medir(); pedir(); });
-  addEventListener('load', ()=>{ medir(); pedir(); });
+  let t0 = performance.now();
+  function cuadro(ahora){
+    const dt = Math.min(64, ahora - t0); t0 = ahora;
+    // se acerca poco a poco al objetivo para que el movimiento sea fluido
+    const k = 1 - Math.pow(.9, dt/16);
+    fase += (faseObj - fase) * k;
+    avance += (avanceObj - avance) * k;
+    const deriva = quieto ? 0 : ahora/1000 * .25;   // corriente suave aunque no se mueva la página
+    pintar(rio1, cauce(fase + deriva, 0, 1, 1.25, .8));
+    pintar(rio2, cauce(fase*1.15 + deriva*1.3, Math.PI*.9, .9, 1.45, -1.1));
+    requestAnimationFrame(cuadro);
+  }
+
+  medir(); objetivo(); fase = faseObj; avance = avanceObj;
+  addEventListener('scroll', objetivo, {passive:true});
+  addEventListener('resize', ()=>{ medir(); objetivo(); });
+  addEventListener('load', ()=>{ medir(); objetivo(); });
+  requestAnimationFrame(cuadro);
 })();
 </script>
 </body>
